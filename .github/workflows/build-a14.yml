@@ -28,8 +28,8 @@ jobs:
 
       - name: Build debug APK
         env:
-          GIT_ACTOR: ${{ github.actor }}
-          GIT_TOKEN: ${{ github.token }}
+          GIT_ACTOR: ${{ secrets.PKG_USER }}
+          GIT_TOKEN: ${{ secrets.PKG_TOKEN }}
         run: ./gradlew assembleDebug --stacktrace
 
       - name: Show APK SHA256
