@@ -14,7 +14,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: build-a14
+          ref: a14-allowlist
           fetch-depth: 0
 
       - name: Setup JDK 21

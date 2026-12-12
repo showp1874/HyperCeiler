@@ -397,8 +397,15 @@ object DeviceHelper {
             }
         }
 
+        private fun isAndroid14HyperOs2(): Boolean =
+            androidSDK == 34 && hyperOSSDK >= 2.0f && hyperOSSDK < 3.0f
+
         @JvmStatic
         fun isVersionListed(): Boolean {
+            if (isAndroid14HyperOs2()) {
+                return true
+            }
+
             val currentAndroid = androidSDK
             val currentSmall = getSmallVersion()
 
@@ -409,6 +416,10 @@ object DeviceHelper {
 
         @JvmStatic
         fun getSupportStatus(): Int {
+            if (isAndroid14HyperOs2()) {
+                return SUPPORT_PARTIAL
+            }
+
             val currentAndroid = androidSDK
             val currentSmall = getSmallVersion()
 
